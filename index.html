@@ -65,11 +65,8 @@
       <!-- Navigation Header -->
       <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-border/40 opacity-0 animate-header">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-          <a href="#home" class="group flex items-center gap-2">
-            <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-obsidian-elevated transition-colors group-hover:border-border-hover">
-              <span class="font-mono text-sm font-bold text-studio-white">E</span>
-            </div>
-            <span class="text-lg font-semibold tracking-tight text-studio-white">Elevon</span>
+          <a href="#home" class="group flex items-center">
+            <span class="text-lg font-semibold tracking-[0.25em] uppercase text-studio-white">ELEVON</span>
           </a>
           <div class="hidden items-center gap-1 md:flex">
             <a href="#home" class="relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 text-studio-white">
@@ -502,6 +499,10 @@
                       <label for="tools" class="mb-2 block font-mono text-xs uppercase tracking-wider text-metallic-dim">Current Software Tools</label>
                       <input id="tools" name="tools" type="text" required class="w-full rounded-xl border border-border bg-obsidian px-4 py-3 text-sm text-studio-white outline-none transition-colors placeholder:text-metallic-dim focus:border-border-hover" placeholder="e.g. HubSpot, Slack, Google Workspace" />
                     </div>
+                    
+                    <!-- hCaptcha Widget Integration -->
+                    <div class="h-captcha flex justify-center" data-captcha="true" data-theme="dark"></div>
+
                     <button type="submit" id="submit-btn" class="group w-full rounded-full bg-studio-white py-4 text-sm font-semibold text-obsidian transition-all hover:bg-white/90 hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]">
                       Request Strategic Consultation
                     </button>
@@ -531,11 +532,8 @@
       <footer class="border-t border-border">
         <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
           <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
-            <div class="flex items-center gap-2">
-              <div class="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-obsidian-elevated">
-                <span class="font-mono text-xs font-bold text-studio-white">E</span>
-              </div>
-              <span class="text-sm font-semibold text-studio-white">Elevon</span>
+            <div class="flex items-center">
+              <span class="text-sm font-semibold tracking-[0.25em] uppercase text-studio-white">ELEVON</span>
             </div>
             <p class="text-xs text-metallic-dim">© 2026 Elevon. Engineered for leverage.</p>
             <div class="flex items-center gap-6">
@@ -578,6 +576,13 @@
 
       form.addEventListener('submit', function(e) {
         e.preventDefault();
+
+        // Client-side hCaptcha validation
+        const hCaptchaNode = form.querySelector('textarea[name=h-captcha-response]');
+        if (!hCaptchaNode || !hCaptchaNode.value) {
+            alert("Please verify that you are human by completing the captcha field.");
+            return;
+        }
         
         // 1. Loading UI Transition
         submitBtn.disabled = true;
@@ -625,5 +630,8 @@
         submitBtn.style.opacity = "1";
       }
     </script>
+    
+    <!-- Web3Forms Client Script for hCaptcha -->
+    <script src="https://web3forms.com/client/script.js" async defer></script>
   </body>
 </html>
